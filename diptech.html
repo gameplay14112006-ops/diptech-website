@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DipTech — Digital Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@500;600;700&family=Cabinet+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0A0A0F;
+  --bg2:#111118;
+  --card:#16161F;
+  --border:rgba(255,255,255,0.07);
+  --accent:#7C5CFC;
+  --accent2:#FC5C7D;
+  --accent3:#5CF8C8;
+  --text:#F0F0FF;
+  --muted:#7070A0;
+  --glow:rgba(124,92,252,0.3);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:9999;
+  opacity:0.4;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  padding:18px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,10,15,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Clash Display',sans-serif;
+  font-size:22px;font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:14px;font-weight:500;
+  text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  padding:10px 22px;border-radius:10px;
+  background:var(--accent);color:#fff;
+  font-size:14px;font-weight:700;
+  border:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 0 20px var(--glow);
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:120px 6% 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:0.15;
+  animation:float 8s ease-in-out infinite;
+}
+.blob1{width:500px;height:500px;background:var(--accent);top:-100px;left:-100px}
+.blob2{width:400px;height:400px;background:var(--accent2);bottom:-100px;right:-100px;animation-delay:-4s}
+.blob3{width:300px;height:300px;background:var(--accent3);top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-2s}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-30px) scale(1.05)}
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:30px;
+  border:1px solid var(--border);
+  background:rgba(124,92,252,0.1);
+  font-size:12px;color:var(--accent);font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:28px;
+  opacity:0;animation:fadeUp .6s ease .1s forwards;
+}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero h1{
+  font-family:'Clash Display',sans-serif;
+  font-size:clamp(42px,7vw,88px);
+  font-weight:700;line-height:1.05;
+  letter-spacing:-2px;
+  opacity:0;animation:fadeUp .6s ease .2s forwards;
+}
+.hero h1 .grad{
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 50%,var(--accent3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{
+  margin-top:20px;
+  font-size:clamp(15px,2vw,18px);
+  color:var(--muted);max-width:520px;
+  line-height:1.7;
+  opacity:0;animation:fadeUp .6s ease .3s forwards;
+}
+.hero-btns{
+  margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp .6s ease .4s forwards;
+}
+.btn-primary{
+  padding:14px 32px;border-radius:12px;
+  background:var(--accent);color:#fff;
+  font-size:15px;font-weight:700;border:none;cursor:pointer;
+  box-shadow:0 0 30px var(--glow);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px var(--glow)}
+.btn-ghost{
+  padding:14px 32px;border-radius:12px;
+  background:transparent;color:var(--text);
+  font-size:15px;font-weight:700;
+  border:1px solid var(--border);cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.btn-ghost:hover{border-color:var(--accent);background:rgba(124,92,252,0.08)}
+
+.hero-stats{
+  margin-top:60px;
+  display:flex;gap:48px;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp .6s ease .5s forwards;
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Clash Display',sans-serif;
+  font-size:32px;font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:0.5px}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+  from{opacity:0;transform:translateY(24px)}
+}
+
+/* ── SECTION BASE ── */
+section{padding:100px 6%}
+.section-tag{
+  display:inline-block;
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;
+}
+.section-title{
+  font-family:'Clash Display',sans-serif;
+  font-size:clamp(28px,4vw,48px);font-weight:700;
+  letter-spacing:-1px;line-height:1.1;
+  margin-bottom:14px;
+}
+.section-sub{font-size:15px;color:var(--muted);max-width:480px;line-height:1.7}
+.section-head{margin-bottom:56px}
+
+/* ── SERVICES ── */
+.services{background:var(--bg2)}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+.service-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  opacity:0;transition:opacity .3s;border-radius:20px;
+}
+.service-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(124,92,252,0.4);
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+.service-card:hover::before{opacity:0.04}
+.service-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:20px;
+  position:relative;z-index:1;
+}
+.service-card h3{
+  font-family:'Clash Display',sans-serif;
+  font-size:20px;font-weight:600;
+  margin-bottom:10px;position:relative;z-index:1;
+}
+.service-card p{font-size:14px;color:var(--muted);line-height:1.7;position:relative;z-index:1}
+.service-link{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:18px;font-size:13px;font-weight:700;
+  color:var(--accent);text-decoration:none;
+  position:relative;z-index:1;
+  transition:gap .2s;
+}
+.service-link:hover{gap:10px}
+
+/* ── PRICING ── */
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.price-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+  position:relative;
+}
+.price-card:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(0,0,0,0.5)}
+.price-card.featured{border-color:rgba(124,92,252,0.5);box-shadow:0 0 40px rgba(124,92,252,0.15)}
+.featured-label{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  text-align:center;font-size:11px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:6px;color:#fff;
+}
+.price-top{padding:28px 24px 20px}
+.price-name{
+  font-family:'Clash Display',sans-serif;
+  font-size:13px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+  margin-bottom:12px;
+}
+.price-amount{
+  font-family:'Clash Display',sans-serif;
+  font-size:48px;font-weight:700;line-height:1;
+}
+.price-amount sup{font-size:20px;vertical-align:top;margin-top:10px;display:inline-block}
+.price-amount sub{font-size:14px;font-weight:500;color:var(--muted)}
+.price-desc{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.price-divider{height:1px;background:var(--border);margin:0 24px}
+.price-features{padding:20px 24px;list-style:none;display:flex;flex-direction:column;gap:10px}
+.price-features li{
+  font-size:13px;color:#ccccd8;
+  display:flex;align-items:center;gap:10px;
+}
+.price-features li::before{
+  content:'✓';
+  width:18px;height:18px;border-radius:50%;
+  background:rgba(92,248,200,0.15);
+  color:var(--accent3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;flex-shrink:0;
+  text-align:center;line-height:18px;
+}
+.price-btn{
+  margin:4px 24px 24px;
+  display:block;width:calc(100% - 48px);
+  padding:13px;border-radius:12px;
+  border:1px solid var(--border);
+  background:transparent;color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.price-btn:hover{background:var(--accent);border-color:var(--accent);box-shadow:0 8px 20px var(--glow)}
+.featured .price-btn{background:var(--accent);border-color:var(--accent);box-shadow:0 8px 20px var(--glow)}
+
+/* ── LOGIN MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+  padding:20px;
+}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  width:100%;max-width:420px;
+  padding:40px;
+  transform:translateY(20px) scale(0.97);
+  transition:transform .3s;
+  position:relative;
+}
+.modal-overlay.active .modal{transform:translateY(0) scale(1)}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(255,255,255,0.06);
+  border:none;color:var(--muted);
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,0.12)}
+.modal-logo{
+  font-family:'Clash Display',sans-serif;
+  font-size:20px;font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:6px;
+}
+.modal h2{font-family:'Clash Display',sans-serif;font-size:26px;font-weight:700;margin-bottom:6px}
+.modal p{font-size:14px;color:var(--muted);margin-bottom:28px}
+
+.tabs{display:flex;gap:0;margin-bottom:28px;background:rgba(255,255,255,0.04);border-radius:10px;padding:4px}
+.tab{
+  flex:1;padding:9px;border-radius:8px;
+  border:none;background:transparent;
+  color:var(--muted);font-family:'Cabinet Grotesk',sans-serif;
+  font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.tab.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px var(--glow)}
+
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:0.5px}
+.form-group input{
+  width:100%;padding:13px 16px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:12px;color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;font-size:14px;
+  transition:border-color .2s,box-shadow .2s;outline:none;
+}
+.form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,252,0.15)}
+.form-group input::placeholder{color:var(--muted)}
+.submit-btn{
+  width:100%;padding:14px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;
+  font-family:'Cabinet Grotesk',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:8px;
+  box-shadow:0 8px 24px var(--glow);
+  transition:transform .2s,box-shadow .2s;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--glow)}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0}
+.divider span{flex:1;height:1px;background:var(--border)}
+.divider p{font-size:12px;color:var(--muted)}
+.google-btn{
+  width:100%;padding:13px;border-radius:12px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:background .2s;
+}
+.google-btn:hover{background:rgba(255,255,255,0.09)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:40px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-logo{
+  font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+footer p{font-size:13px;color:var(--muted)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero h1{letter-spacing:-1px}
+  .hero-stats{gap:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">DipTech⚡</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Get Started →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-blob blob3"></div>
+
+  <div class="hero-badge"><span></span> Now Accepting New Clients</div>
+  <h1>Digital Services<br>For <span class="grad">Your Growth</span></h1>
+  <p>We build fast, modern, and beautiful digital experiences. From websites to full web apps — we've got you covered.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="openModal()">Start Free Trial</button>
+    <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">See Services ↓</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Clients</div></div>
+    <div class="stat"><div class="stat-num">99%</div><div class="stat-label">Uptime</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Support</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Projects Done</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-head">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Services Built<br>For Results</h2>
+    <p class="section-sub">Everything you need to launch and grow your digital presence — under one roof.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(124,92,252,0.15)">🌐</div>
+      <h3>Web Development</h3>
+      <p>Fast, responsive, modern websites built with the latest technologies. Optimized for speed and SEO.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(252,92,125,0.15)">🎨</div>
+      <h3>UI/UX Design</h3>
+      <p>Beautiful interfaces that users love. We design with purpose — every pixel has a reason.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(92,248,200,0.15)">📱</div>
+      <h3>Mobile Apps</h3>
+      <p>Cross-platform mobile apps for iOS and Android. Smooth, native-feeling experiences.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(124,92,252,0.15)">⚡</div>
+      <h3>Performance Boost</h3>
+      <p>Slow website? We audit, optimize, and supercharge your site's loading speed and performance.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(252,92,125,0.15)">🔐</div>
+      <h3>Auth & Backend</h3>
+      <p>Secure login systems, APIs, and databases. We handle the complex backend so you don't have to.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(92,248,200,0.15)">📊</div>
+      <h3>Analytics Setup</h3>
+      <p>Know your users. We set up tracking, dashboards, and reports so you always know what's working.</p>
+      <a class="service-link" href="#">Learn more →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-head">
+    <div class="section-tag">Pricing</div>
+    <h2 class="section-title">Simple, Transparent<br>Pricing</h2>
+    <p class="section-sub">No hidden fees. Pick the plan that fits your needs and scale anytime.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-top">
+        <div class="price-name">Basic</div>
+        <div class="price-amount"><sup>$</sup>20<sub>/mo</sub></div>
+        <div class="price-desc">Perfect for getting started</div>
+      </div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>1 Website</li>
+        <li>5GB Storage</li>
+        <li>Basic Support</li>
+        <li>SSL Certificate</li>
+        <li>Monthly Reports</li>
+      </ul>
+      <button class="price-btn" onclick="openModal()">Get Started</button>
+    </div>
+    <div class="price-card">
+      <div class="price-top">
+        <div class="price-name">Standard</div>
+        <div class="price-amount"><sup>$</sup>40<sub>/mo</sub></div>
+        <div class="price-desc">For growing businesses</div>
+      </div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>3 Websites</li>
+        <li>20GB Storage</li>
+        <li>Priority Support</li>
+        <li>Custom Domain</li>
+        <li>Weekly Reports</li>
+      </ul>
+      <button class="price-btn" onclick="openModal()">Get Started</button>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-label">⭐ Most Popular</div>
+      <div class="price-top">
+        <div class="price-name">Premium</div>
+        <div class="price-amount"><sup>$</sup>60<sub>/mo</sub></div>
+        <div class="price-desc">For serious projects</div>
+      </div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Unlimited Websites</li>
+        <li>100GB Storage</li>
+        <li>24/7 Support</li>
+        <li>Advanced Analytics</li>
+        <li>Daily Reports</li>
+      </ul>
+      <button class="price-btn" onclick="openModal()">Get Started</button>
+    </div>
+    <div class="price-card">
+      <div class="price-top">
+        <div class="price-name">Custom</div>
+        <div class="price-amount"><sup>$</sup>80<sub>/mo</sub></div>
+        <div class="price-desc">Enterprise level power</div>
+      </div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Everything in Premium</li>
+        <li>Dedicated Server</li>
+        <li>Custom Integrations</li>
+        <li>SLA Guarantee</li>
+        <li>Personal Manager</li>
+      </ul>
+      <button class="price-btn" onclick="openModal()">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-logo">DipTech⚡</div>
+  <p>© 2026 DipTech. Built with ❤️ in Bangladesh.</p>
+  <p style="color:var(--muted);font-size:13px">contact@diptech.com</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">DipTech⚡</div>
+    <h2 id="modalTitle">Welcome Back</h2>
+    <p id="modalSub">Login to access your dashboard</p>
+
+    <div class="tabs">
+      <button class="tab active" id="loginTab" onclick="switchTab('login')">Login</button>
+      <button class="tab" id="registerTab" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <div id="loginForm">
+      <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>PASSWORD</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="submit-btn">Login to Dashboard →</button>
+    </div>
+
+    <div id="registerForm" style="display:none">
+      <div class="form-group">
+        <label>FULL NAME</label>
+        <input type="text" placeholder="Dip Sarkar">
+      </div>
+      <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>PASSWORD</label>
+        <input type="password" placeholder="Create a strong password">
+      </div>
+      <button class="submit-btn">Create Account →</button>
+    </div>
+
+    <div class="divider"><span></span><p>or continue with</p><span></span></div>
+    <button class="google-btn">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
+      Continue with Google
+    </button>
+  </div>
+</div>
+
+<script>
+function openModal(){
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow='';
+}
+function handleOverlayClick(e){
+  if(e.target===document.getElementById('modalOverlay')) closeModal();
+}
+function switchTab(tab){
+  const isLogin = tab==='login';
+  document.getElementById('loginTab').classList.toggle('active',isLogin);
+  document.getElementById('registerTab').classList.toggle('active',!isLogin);
+  document.getElementById('loginForm').style.display = isLogin?'block':'none';
+  document.getElementById('registerForm').style.display = isLogin?'none':'block';
+  document.getElementById('modalTitle').textContent = isLogin?'Welcome Back':'Create Account';
+  document.getElementById('modalSub').textContent = isLogin?'Login to access your dashboard':'Join DipTech today — it\'s free!';
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
